@@ -50,7 +50,7 @@ Stage 2 reads numbered cells from `Optimization_adjustment_sets_cambio_distribuz
 | `adj_sets_overview.csv` | The five candidate adjustment sets, with their original identifiers and variable names. |
 | `adjacency.csv` | Supplied adjacency-matrix representation of the graph. |
 | `calibration_parameters.json` | Eight pairs of empirical continuous-variable limits and five binary prevalences for the public reproduction. |
-| `../local-calibration/Variables_adjustment_sets_2_mod.csv` | Original semicolon-delimited reference data used to estimate the calibration parameters. Contains patient-level variables and a populated `Patient` field. Keep it local when publishing the repository unless redistribution is authorized. |
+| `../local-calibration/Variables_adjustment_sets_2_mod.csv` | Original semicolon-delimited reference data used to estimate the calibration parameters. Contains patient-level variables and a populated `Patient` field. Local permission. |
 
 The generator uses the reference CSV if present in the repository root or in the adjacent `local-calibration/` directory. Otherwise it loads the aggregate parameters from the JSON file. The two paths were checked to give identical calibration values. The simulation then uses the original generation code and seed 42. The first missingness stage uses seed 42 and the heterogeneous mask used in the experiments uses seed 20261021.
 
