@@ -1,8 +1,6 @@
 # A Causal Approach to Probabilistic Digital Twins in Precision Medicine
 
-Reproduction code for the synthetic breast-radiotherapy experiments in Sections 6.2–6.6 of the manuscript dated 20 November 2026. Start in the directory containing this README and `reproduce.py`.
-
-**Per GitHub.** Estrarre lo ZIP e caricare nel repository il contenuto della cartella `causal-digital-twins/`. La cartella sorella `local-calibration/` contiene il CSV di riferimento a livello di paziente per il ricalcolo locale. Chi clona il repository può rigenerare la coorte sintetica dai parametri aggregati inclusi.
+Short intro 
 
 ## Run the analyses
 
