@@ -1,0 +1,37 @@
+"source","target","e","x","y","weight"
+"Alchool Consumption","Prescribed Treatment RT","->",NA,NA,1
+"Alchool Consumption","Comorbidities","->",NA,NA,1
+"Axillary Surgery","Side Effects","->",NA,NA,1
+"Breast Volume","Effective Treatment","->",NA,NA,1
+"Breast Volume","Side Effects","->",NA,NA,1
+"Effective Treatment","Side Effects","->",NA,NA,1
+"Genetic Factors","Effective Treatment","->",NA,NA,1
+"Genetic Factors","Side Effects","->",NA,NA,1
+"Modifying Factors","Effective Treatment","->",NA,NA,1
+"Prescribed Treatment RT","Effective Treatment","->",NA,NA,1
+"Prescribed Treatment RT","Side Effects","->",NA,NA,1
+"Side Effects pre RT","Side Effects","->",NA,NA,1
+"Smoke Consumption","Prescribed Treatment RT","->",NA,NA,1
+"Smoke Consumption","Comorbidities","->",NA,NA,1
+"Systemic Treatments","Side Effects","->",NA,NA,1
+"Tumor Biomarkers","Prescribed Treatment RT","->",NA,NA,1
+"Tumor Biomarkers","Systemic Treatments","->",NA,NA,1
+"Tumor Locality","Tumor Stage","->",NA,NA,1
+"Tumor Locality","Chemiotherapy","->",NA,NA,1
+"Tumor Locality","Surgery","->",NA,NA,1
+"Tumor Stage","Axillary Surgery","->",NA,NA,1
+"Tumor Stage","Surgery","->",NA,NA,1
+"Tumor Volume","Axillary Surgery","->",NA,NA,1
+"Tumor Volume","Chemiotherapy","->",NA,NA,1
+"Tumor Volume","Surgery","->",NA,NA,1
+"Age","Modifying Factors","->",NA,NA,1
+"Age","Prescribed Treatment RT","->",NA,NA,1
+"Age","Comorbidities","->",NA,NA,1
+"BMI","Modifying Factors","->",NA,NA,1
+"BMI","Comorbidities","->",NA,NA,1
+"Chemiotherapy","Surgery","->",NA,NA,1
+"Comorbidities","Modifying Factors","->",NA,NA,1
+"Comorbidities","Prescribed Treatment RT","->",NA,NA,1
+"Surgery","Axillary Surgery","->",NA,NA,1
+"Surgery","Prescribed Treatment RT","->",NA,NA,1
+"Surgery","Side Effects","->",NA,NA,1

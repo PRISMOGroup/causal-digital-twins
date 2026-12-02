@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+executed/
+figures/
+exp3_all_sets/
+synthetic_dag_data_noisy_requite_v3_continuous*.csv
+Variables_adjustment_sets_2_mod.csv

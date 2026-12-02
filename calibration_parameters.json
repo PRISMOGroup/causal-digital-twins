@@ -1,0 +1,43 @@
+{
+  "continuous_ranges": {
+    "Effective Treatment": [
+      18.24639513,
+      90.72220406000002
+    ],
+    "Prescribed Treatment RT": [
+      31.0312,
+      70.5044
+    ],
+    "Age": [
+      34.0,
+      83.0
+    ],
+    "BMI": [
+      16.2276,
+      44.41149999999999
+    ],
+    "Breast Volume": [
+      103.39,
+      2494.099999999999
+    ],
+    "Tumor Volume": [
+      0.0,
+      182.0
+    ],
+    "Genetic Factors": [
+      -2.5166992704,
+      2.2758798876000013
+    ],
+    "Tumor Biomarkers": [
+      1.0,
+      95.0
+    ]
+  },
+  "target_binary_prevalence": {
+    "Side Effects": 0.12280701754385964,
+    "Side Effects pre RT": 0.03455608718766613,
+    "Comorbidities": 0.3184476342371079,
+    "Surgery": 0.9941662615459407,
+    "Systemic Treatments": 0.22482893450635386
+  }
+}

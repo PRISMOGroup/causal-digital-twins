@@ -1,0 +1,21 @@
+"","Alchool Consumption","Axillary Surgery","Breast Volume","Effective Treatment","Genetic Factors","Modifying Factors","Prescribed Treatment RT","Side Effects pre RT","Side Effects","Smoke Consumption","Systemic Treatments","Tumor Biomarkers","Tumor Locality","Tumor Stage","Tumor Volume","Age","BMI","Chemiotherapy","Comorbidities","Surgery"
+"Alchool Consumption",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Axillary Surgery",0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1
+"Breast Volume",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Effective Treatment",0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Genetic Factors",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Modifying Factors",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0
+"Prescribed Treatment RT",1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,1,1
+"Side Effects pre RT",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Side Effects",0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,1
+"Smoke Consumption",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Systemic Treatments",0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+"Tumor Biomarkers",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tumor Locality",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tumor Stage",0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+"Tumor Volume",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Age",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"BMI",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chemiotherapy",0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0
+"Comorbidities",1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0
+"Surgery",0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1,0,0
