@@ -7,10 +7,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 NOTEBOOKS = {
-    "generate": "Generate_REQUITE_like_data_v3_continuous_with_effect.ipynb",
+    "generate": "Generate_REQUITE_like_data_v3_continuous_json_only.ipynb",
     "1": "Experiment_1_exploratory_observational.ipynb",
     "2": "Experiment_2_agreement_v3_weight_sensitivity.ipynb",
-    "3-s1": "Experiment_3_S1_Stochastic_Intervention_updated.ipynb",
+    "3-s5": "Experiment_3_S5_Stochastic_Intervention.ipynb",
     "3-all": "Experiment_3_All_Adjustment_Sets_Stochastic_Intervention.ipynb",
     "4": "Experiment_4_Prescribed_to_Effective_Stochastic_Intervention_confusion_matrix.ipynb",
 }
