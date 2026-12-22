@@ -92,7 +92,7 @@ For interactive use, open the notebooks in a Jupyter-compatible editor, select t
 | [adj_sets_overview.csv](adj_sets_overview.csv) | The five candidate adjustment sets, retaining their original identifiers and variable labels. |
 | [adjacency.csv](adjacency.csv) | The same graph as a matrix, with **rows representing children/targets and columns representing parents/sources**. |
 
-Experiment 2 also requires [Optimization_adjustment_sets_cambio_distribuzioni_JS_div_MCMC_final_version_empiric.ipynb](Optimization_adjustment_sets_cambio_distribuzioni_JS_div_MCMC_final_version_empiric.ipynb). The driver reads selected code cells from this historical helper automatically. It is not a separate stage to execute first. Preserve its cell positions unless the driver's cell references are updated at the same time.
+Experiment 2 also requires [Optimization_adjustment_sets_cambio_distribuzioni_JS_div_MCMC_final_version_empiric.ipynb](Optimization_adjustment_sets_cambio_distribuzioni_JS_div_MCMC_final_version_empiric.ipynb). The driver reads selected code cells from this historical helper automatically. It is not a separate stage to execute first. The driver loads the original reduced-DAG builder by cell index and the updated scoring routines by cell tag.
 
 Experiments 1 and 2 use the graph/adjustment CSVs and the generator's synthetic files. Experiment 1 reads the complete cohort; Experiment 2 starts from the cohort with initial missingness.
 
@@ -126,6 +126,10 @@ These are observational prediction comparisons. The between-set spread of the cu
 
 One additional heterogeneous missingness scenario is applied to the initially incomplete cohort. With seed `20261021`, per-covariate masking probabilities are sampled between `0.01` and `0.15`; exposure and outcome are protected from this additional mask. The same scenario is used throughout the ranking analysis.
 
+The Brier evaluation uses the original reduced networks, four dose bands, 50 training bootstrap replicates and the same fixed set of 196 individuals. Discrete covariates retain their original states. Continuous covariates use terciles learned on the training pool.
+
+Agreement and robustness use empirical risks at effective doses ≤50 and >50. Within each set and perturbation level, both rates are standardized to the same empirical weights over profiles represented in both dose groups. Agreement compares each contrast with the median across candidates. At zero, the reference cohort is used directly. The historical 1% and 2% perturbations can mask dose and outcome as well as covariates. Support and weights are recalculated at each level. If a pair cannot be estimated, the program writes a diagnostic.
+
 The composite score combines five distinct criteria:
 
 | Criterion | Effective baseline weight |
@@ -152,9 +156,9 @@ S5 is specified in the notebook; it is not selected automatically from the Exper
 
 Policies tilt the effective-dose distribution within each individual's natural dose band for `delta = -2, -1, 0, 1, 2`. The `delta = 0` reference resamples within the band and is distinct from leaving every individual's observed dose unchanged. Model structures and discretizations remain fixed across policies. Paired bootstrap intervals and Dirichlet posterior intervals are exported separately because they describe different sources of uncertainty.
 
-The all-set notebook compares S1–S5 using a shared target, policy assignments, oracle and bootstrap row indices. Its default fitting populations and discretizations are set-specific. It does not recompute the Experiment 2 functional or account for uncertainty from selecting an adjustment set.
+The all-set notebook compares S1–S5 using a shared target, dose policies, oracle and bootstrap row indices. Its default fitting populations and discretizations are set-specific. It does not recompute the Experiment 2 functional or account for uncertainty from selecting an adjustment set.
 
-Default settings in both notebooks include 2,000 training rows before complete-case selection, a 2,000-person target, 16 policy draws per individual, 200 bootstrap replicates and 200 posterior draws. In the all-set notebook, setting `RUN_PROFILE = "quick"` reduces bootstrap replicates to 20; this is a notebook setting, not a command-line option.
+Default settings in both notebooks include 2,000 training rows before complete-case selection, a 2,000-person target, 16 policy draws per individual for the continuous model and oracle, 200 paired training bootstraps and 20,000 BN posterior draws. BN policy risks use sub-band probabilities obtained directly from the policy distribution, also within each bootstrap replicate. The zero-fraction historical masking step is disabled, which gives 738 complete S5 training observations in both notebooks. In the all-set notebook, setting `RUN_PROFILE = "quick"` reduces bootstrap replicates to 20; this is a notebook setting, not a command-line option.
 
 ### Experiment 4: prescribed dose, effective dose and adverse-effect risk
 
@@ -184,8 +188,8 @@ Each all-set benchmark creates a unique run directory and writes `completion.jso
 ## Reproducibility and interpretation
 
 - Start from fresh kernels and retain the configuration for each run. Some source notebooks contain saved outputs from earlier executions; those displays do not establish the result of a new run.
-- Experiment 2 explicitly restores historical graph-node iteration orders before executing selected helper routines. Its bootstrap and weight-sensitivity summaries are conditional on the configured missingness scenario and retained preprocessing. The retained legacy perturbation routine removes at least one observed entry per included graph variable even when its nominal missingness fraction is zero. This operation is separate from the additional heterogeneous mask described above; final fitting populations should be read from the generated diagnostics.
-- The single-S5 and all-set notebooks retain different orders for an optional historical masking operation. Their S5 complete-case populations and numerical results need not be identical. Compare training summaries and configuration files before comparing results across those notebooks.
+- Experiment 2 preserves the historical graph-node iteration orders for the 1% and 2% perturbations. At zero, the reference cohort is used directly. The bootstrap and weight-sensitivity summaries condition on the configured missingness scenario and preprocessing.
+- The single-S5 and all-set notebooks use the same S5 complete cases under the default settings. Compare the training summaries and configurations if changing the fitting populations or enabling the optional historical masking operation.
 - Read complete-case counts, rankings and estimator errors from the newly generated tables and manifests. They depend on the notebook's fitting population, preprocessing and settings; they are not fixed reference constants in this README.
 - Preserve the distinction between probabilities, percentages and percentage points. The all-set `policy_results_percent_and_pp.csv` explicitly reports percentages and percentage points; several underlying result and draw files use probabilities on the 0–1 scale.
 - The reported bootstrap and posterior analyses condition on specified graphs, policies, representations and data-processing choices. They do not establish robustness to every alternative causal model or missingness mechanism.
